@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Blanc Complet - Architecture Logicielle</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 950px; margin: 0 auto; padding: 40px; background-color: #f4f4f9; }
+        .paper { background: white; padding: 60px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 8px; }
+        
+        /* Header Exam Style */
+        .exam-header { border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .exam-header h1 { margin: 0; font-size: 24px; text-transform: uppercase; color: #2c3e50; }
+        .exam-meta { text-align: right; font-size: 14px; color: #555; }
+        
+        /* Sections */
+        h2 { background-color: #2c3e50; color: #fff; padding: 10px 15px; margin-top: 40px; font-size: 18px; border-radius: 4px; }
+        h3 { color: #e67e22; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px; }
+        
+        /* Questions */
+        .question-block { margin-bottom: 25px; page-break-inside: avoid; }
+        .q-title { font-weight: bold; margin-bottom: 8px; font-size: 1.05em; }
+        .options { list-style-type: none; padding-left: 15px; }
+        .options li { margin-bottom: 5px; padding: 5px; border-radius: 4px; transition: background 0.2s; }
+        .options li:hover { background-color: #f0f0f0; }
+        
+        /* Case Study Context */
+        .context-box { background-color: #eef2f5; border-left: 5px solid #3498db; padding: 20px; margin-bottom: 20px; text-align: justify; }
+        .context-box ul { margin-top: 5px; }
+
+        /* Correction System */
+        .btn-toggle { display: block; width: 100%; padding: 15px; background-color: #27ae60; color: white; text-align: center; font-size: 18px; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; margin-top: 50px; transition: background 0.3s; }
+        .btn-toggle:hover { background-color: #219150; }
+        
+        .answer-zone { display: none; margin-top: 10px; padding: 15px; background-color: #dbfadd; border: 1px solid #27ae60; border-radius: 5px; color: #004d00; }
+        .answer-zone strong { color: #006400; }
+        
+        .show-correction .answer-zone { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Points badge */
+        .pts { float: right; font-size: 0.8em; color: #888; font-weight: normal; }
+    </style>
+</head>
+<body>
+
+<div class="paper">
+    <div class="exam-header">
+        <div>
+            <strong>UNIVERSITÉ CATHOLIQUE DE L'OUEST</strong><br>
+            MASTER 2 - SEMESTRE 3<br>
+            <h1>Architecture et Conception Logiciel</h1>
+        </div>
+        <div class="exam-meta">
+            Durée : 1h30<br>
+            Enseignant : W. BURON<br>
+            Documents : Non autorisés
+        </div>
+    </div>
+
+    <!-- PARTIE 1 -->
+    <h2>PARTIE 1 - QCM (Questions à Choix Multiples) <span class="pts">5 points</span></h2>
+    <p><em>Cochez la ou les bonnes réponses. Une mauvaise réponse n'enlève pas de points.</em></p>
+
+    <div class="question-block">
+        <div class="q-title">1. Quel est l'objectif de la "Cohésion Forte" dans un module ?</div>
+        <ul class="options">
+            <li>a. Que le module dépende de beaucoup d'autres modules.</li>
+            <li>b. Que les éléments internes du module soient logiquement liés et fonctionnent ensemble.</li>
+            <li>c. Que le module soit dupliqué sur plusieurs serveurs.</li>
+            <li>d. Que le code soit écrit en un seul fichier.</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse b :</strong> La cohésion concerne la logique interne (les classes vont bien ensemble). Le couplage concerne la dépendance externe.</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">2. Dans Docker, qu'est-ce qu'un "Registre" (Registry) ?</div>
+        <ul class="options">
+            <li>a. Un fichier journal qui stocke les erreurs des conteneurs.</li>
+            <li>b. Le composant qui remplace l'hyperviseur.</li>
+            <li>c. Un service centralisé pour stocker et distribuer des images (ex: Docker Hub).</li>
+            <li>d. La commande pour s'authentifier.</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse c :</strong> C'est la bibliothèque où l'on `push` et `pull` les images [1].</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">3. Quelle annotation Spring Boot permet l'injection automatique de dépendances ?</div>
+        <ul class="options">
+            <li>a. @SpringBootApplication</li>
+            <li>b. @Autowired</li>
+            <li>c. @Entity</li>
+            <li>d. @InjectBean</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse b :</strong> @Autowired demande à Spring d'injecter l'instance nécessaire [2].</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">4. Quel est le rôle principal de l'API "Feign" ?</div>
+        <ul class="options">
+            <li>a. Créer des interfaces graphiques en Java.</li>
+            <li>b. Simplifier les appels HTTP entre microservices via une approche déclarative (Interface).</li>
+            <li>c. Gérer la base de données MongoDB.</li>
+            <li>d. Remplacer le fichier Dockerfile.</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse b :</strong> Feign permet d'appeler une API externe juste en écrivant une interface Java, sans gérer les requêtes HTTP manuellement [3].</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">5. Dans une architecture Batch (ex: Spring Batch), quel composant transforme la donnée ?</div>
+        <ul class="options">
+            <li>a. ItemReader</li>
+            <li>b. ItemWriter</li>
+            <li>c. JobRepository</li>
+            <li>d. ItemProcessor</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse d :</strong> Reader (Lit) -> Processor (Transforme) -> Writer (Écrit) [4].</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">6. Quelle est la différence entre `docker build` et `docker compose up` ?</div>
+        <ul class="options">
+            <li>a. C'est la même chose.</li>
+            <li>b. `build` crée une image depuis un Dockerfile, `compose up` lance un ensemble de conteneurs définis dans un YAML.</li>
+            <li>c. `build` lance le conteneur, `compose up` télécharge l'image.</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse b :</strong> Build fabrique le "moule" (image). Compose up orchestre le lancement de plusieurs services [5, 6].</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">7. Lequel de ces modèles de base de données garantit les transactions ACID ?</div>
+        <ul class="options">
+            <li>a. MongoDB (NoSQL Document)</li>
+            <li>b. PostgreSQL (Relationnel)</li>
+            <li>c. Redis (Clé-Valeur)</li>
+            <li>d. Aucun des trois</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse b :</strong> Les bases relationnelles (SQL) sont conçues pour l'ACID (vital pour les paiements) [7, 8].</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">8. Qu'est-ce que "Thymeleaf" ?</div>
+        <ul class="options">
+            <li>a. Un moteur de base de données.</li>
+            <li>b. Un moteur de template côté serveur pour générer du HTML avec Java.</li>
+            <li>c. Un framework JavaScript comme React.</li>
+            <li>d. Un outil de test unitaire.</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse b :</strong> Vu dans le cours, permet d'afficher des données dynamiques dans le HTML [9].</div>
+    </div>
+
+    <!-- PARTIE 2 -->
+    <h2>PARTIE 2 - Compréhension & Analyse <span class="pts">7 points</span></h2>
+    <p><em>Répondez de manière synthétique (Définition > Explication > Exemple).</em></p>
+
+    <div class="question-block">
+        <div class="q-title">Question 1 : Architecture Monolithique vs Microservices</div>
+        <p>Définissez ces deux styles et donnez pour chacun <strong>un avantage</strong> et <strong>un inconvénient</strong> majeur.</p>
+        <div class="answer-zone">
+            <strong>Monolithe :</strong> Application unique où tous les modules sont regroupés.<br>
+            + Simple à développer/déployer au début.<br>
+            - Difficile à maintenir/scaler quand l'app grossit (si un module plante, tout plante) [10].<br><br>
+            <strong>Microservices :</strong> Application découpée en petits services autonomes communiquant via API.<br>
+            + Scalabilité indépendante et résilience (tolérance aux pannes).<br>
+            - Complexité de gestion (réseau, déploiement distribué) [11].
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">Question 2 : Le concept de Docker Volume</div>
+        <p>Pourquoi les conteneurs ont-ils besoin de "Volumes" ? Que se passe-t-il si on supprime un conteneur de base de données sans volume ?</p>
+        <div class="answer-zone">
+            Les conteneurs sont par nature <strong>éphémères</strong> (stateless). Si on supprime un conteneur, toutes les données écrites à l'intérieur sont perdues.<br>
+            Un <strong>Volume</strong> est un espace de stockage persistant, indépendant du cycle de vie du conteneur. Sans volume, la suppression du conteneur BDD entraîne la perte définitive de toutes les données clients [12, 13].
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">Question 3 : Communication Synchrone vs Asynchrone (Event-Driven)</div>
+        <p>Expliquez la différence. Dans quel cas utiliseriez-vous une approche "Event-Driven" avec un bus d'événements (ex: Kafka) ?</p>
+        <div class="answer-zone">
+            <strong>Synchrone :</strong> Le client attend la réponse (bloquant). Ex: API REST classique.<br>
+            <strong>Asynchrone (Event-Driven) :</strong> Le producteur envoie un message et continue son travail sans attendre. Le consommateur traitera le message plus tard.<br>
+            <strong>Usage :</strong> Idéal pour le <strong>découplage</strong> et les traitements lourds (ex: une commande est validée, on envoie un événement pour que l'entrepôt prépare le colis et que la facture soit générée sans ralentir l'utilisateur) [14].
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">Question 4 : Batch vs Streaming</div>
+        <p>Une banque veut détecter les fraudes de carte bleue. Doit-elle utiliser un traitement Batch ou Streaming ? Justifiez en définissant les termes.</p>
+        <div class="answer-zone">
+            Elle doit utiliser le <strong>Streaming</strong>.<br>
+            <strong>Batch :</strong> Traitement différé de gros volumes historiques (ex: relevés mensuels).<br>
+            <strong>Streaming :</strong> Traitement temps réel de flux continus.<br>
+            Pour la fraude, il faut une <strong>faible latence</strong> pour bloquer la transaction instantanément, ce que seul le Streaming permet [15, 16].
+        </div>
+    </div>
+    
+    <div class="question-block">
+        <div class="q-title">Question 5 : Le Pattern MVC</div>
+        <p>Que signifient les lettres M, V et C ? Quel est l'intérêt principal de ce pattern ?</p>
+        <div class="answer-zone">
+            <strong>M (Modèle) :</strong> Données et logique métier.<br>
+            <strong>V (Vue) :</strong> Interface utilisateur (UI).<br>
+            <strong>C (Contrôleur) :</strong> Reçoit les requêtes et fait le lien.<br>
+            <strong>Intérêt :</strong> La <strong>séparation des préoccupations</strong>. On peut modifier le design (Vue) sans toucher à la logique métier (Modèle) [17].
+        </div>
+    </div>
+
+    <!-- PARTIE 3 -->
+    <h2>PARTIE 3 - Cas Pratique : "Smart Traffic City" <span class="pts">8 points</span></h2>
+    
+    <div class="context-box">
+        <h3>Contexte</h3>
+        <p>La ville de Paris souhaite moderniser sa gestion du trafic routier. Des milliers de capteurs sont installés sur les feux rouges. Ils envoient des données en continu (densité de voitures).</p>
+        
+        <h3>Architecture Technique proposée (État actuel)</h3>
+        <ul>
+            <li><strong>Frontend :</strong> Un dashboard web unique pour les opérateurs.</li>
+            <li><strong>Backend :</strong> Une application Java monolithique ("TrafficMonolith.jar") hébergée sur un seul gros serveur physique.</li>
+            <li><strong>Base de données :</strong> Une seule base de données <strong>MongoDB</strong> qui stocke à la fois les comptes des employés de mairie (login/password) et les milliards de relevés de capteurs bruts.</li>
+            <li><strong>Communication :</strong> Les capteurs appellent l'API du serveur en <strong>synchrone (REST)</strong>. Si le serveur est occupé, le capteur attend.</li>
+        </ul>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">Consigne : Analysez cette architecture et relevez 4 failles critiques ("Points à challenger"). Pour chaque faille, proposez une solution technique vue en cours.</div>
+        <p><em>Structurez votre réponse : Problème identifié -> Risque -> Solution technique recommandée.</em></p>
+        
+        <div class="answer-zone">
+            <h4>Correction Type (Architecture Consultant) :</h4>
+            
+            <p><strong>1. Faille : Base de données unique et inadaptée (Sécurité/Intégrité)</strong><br>
+            <em>Problème :</em> Tout est dans MongoDB (Comptes Admin + Données Capteurs).<br>
+            <em>Solution :</em> Séparer les bases. Utiliser un <strong>SGBD Relationnel (ex: PostgreSQL)</strong> pour les données critiques (Utilisateurs/Droits) afin de garantir la sécurité et la structure. Garder MongoDB (ou TimeSeries) uniquement pour les données de capteurs volumineuses.</p>
+
+            <p><strong>2. Faille : Architecture Monolithique (Scalabilité)</strong><br>
+            <em>Problème :</em> Un seul "gros serveur". Si le trafic augmente (JO 2024), on ne peut pas scaler juste la partie "ingestion de données".<br>
+            <em>Solution :</em> Migrer vers des <strong>Microservices</strong>. Isoler le service "Ingestion Capteurs" du service "Dashboard Admin". Conteneuriser avec <strong>Docker</strong> pour permettre de multiplier les instances du service d'ingestion lors des pics de trafic.</p>
+
+            <p><strong>3. Faille : Communication Synchrone (Résilience)</strong><br>
+            <em>Problème :</em> Les capteurs "attendent" le serveur. Si le serveur redémarre, on perd des données capteurs (Timeouts).<br>
+            <em>Solution :</em> Passer en architecture <strong>Event-Driven</strong> (Asynchrone). Les capteurs envoient les données dans un Bus d'événements (ex: <strong>Kafka</strong>). Le serveur consomme les messages à son rythme. Cela assure un fort découplage.</p>
+
+            <p><strong>4. Faille : Traitement des données (Volume)</strong><br>
+            <em>Problème :</em> Stocker des milliards de données brutes sans traitement va saturer la base.<br>
+            <em>Solution :</em> Mettre en place une stratégie <strong>Batch vs Streaming</strong>. Utiliser le Streaming (Spark/Kafka) pour les alertes temps réel (accident). Utiliser <strong>Spring Batch</strong> la nuit pour agréger les données (statistiques journalières) et purger les données brutes trop vieilles.</p>
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="document.body.classList.toggle('show-correction')">👀 Afficher / Masquer la Correction</button>
+
+</div>
+
+</body>
+</html>

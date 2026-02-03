@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module Intensif : Questions Ouvertes</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; max-width: 900px; margin: 0 auto; padding: 40px; background-color: #f3f4f6; color: #1f2937; }
+        .header { text-align: center; margin-bottom: 40px; border-bottom: 3px solid #3b82f6; padding-bottom: 20px; }
+        h1 { color: #1e3a8a; margin: 0; }
+        p.subtitle { color: #6b7280; font-style: italic; }
+        
+        .question-card { background: white; border-radius: 8px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 5px solid #3b82f6; }
+        .q-number { font-weight: bold; color: #3b82f6; text-transform: uppercase; font-size: 0.85em; margin-bottom: 10px; display: block; }
+        .q-text { font-size: 1.1em; font-weight: 600; margin-bottom: 15px; }
+        
+        .answer-box { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px dashed #e5e7eb; }
+        .model-answer { background-color: #eff6ff; padding: 15px; border-radius: 6px; color: #1e40af; line-height: 1.6; }
+        .model-answer strong { color: #1e3a8a; }
+        
+        .toggle-btn { background: none; border: none; color: #6b7280; cursor: pointer; text-decoration: underline; font-size: 0.9em; padding: 0; }
+        .toggle-btn:hover { color: #3b82f6; }
+        
+        .global-btn { display: block; width: 100%; padding: 15px; background-color: #1e3a8a; color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; margin-top: 40px; font-size: 1.1em; }
+        .global-btn:hover { background-color: #1e40af; }
+        
+        .source-ref { font-size: 0.75em; color: #9ca3af; margin-top: 5px; text-align: right; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Entraînement Intensif : Questions Ouvertes</h1>
+        <p class="subtitle">10 questions pour maîtriser les définitions et concepts (Sources : Cours Buron)</p>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-card">
+        <span class="q-number">Question 1 - DevOps & Docker</span>
+        <div class="q-text">Quel problème historique de la relation "Dev" (Développeurs) vs "Ops" (Opérationnels) la conteneurisation Docker résout-elle ?</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse type</button>
+        <div class="answer-box">
+            <div class="model-answer">
+                <strong>Le problème :</strong> Le célèbre "Ça marche sur ma machine mais pas en production". Les environnements étaient différents (versions de Java, OS, bibliothèques).<br>
+                <strong>La solution Docker :</strong> En standardisant le packaging (l'image contient tout : code + dépendances + OS), Docker garantit que le conteneur s'exécutera exactement de la même manière sur le PC du développeur et sur le serveur de production.
+            </div>
+            <div class="source-ref">Source : Slides [1], [2]</div>
+        </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card">
+        <span class="q-number">Question 2 - Architecture Spring Batch</span>
+        <div class="q-text">Dans Spring Batch, un "Step" est composé de trois blocs fondamentaux (Chunk-oriented processing). Nommez-les et décrivez leur rôle respectif.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse type</button>
+        <div class="answer-box">
+            <div class="model-answer">
+                <ol>
+                    <li><strong>ItemReader :</strong> Lit les données depuis une source (fichier CSV, BDD...).</li>
+                    <li><strong>ItemProcessor :</strong> Applique une transformation métier ou une validation sur chaque élément lu (ex: calcul de réduction).</li>
+                    <li><strong>ItemWriter :</strong> Écrit les données traitées vers la destination finale (BDD, autre fichier) par paquets (chunks).</li>
+                </ol>
+            </div>
+            <div class="source-ref">Source : Slides [3], [4], [5]</div>
+        </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card">
+        <span class="q-number">Question 3 - Qualité logicielle</span>
+        <div class="q-text">Expliquez les concepts de "Couplage" et de "Cohésion". Quel est l'objectif à atteindre pour une bonne architecture ?</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse type</button>
+        <div class="answer-box">
+            <div class="model-answer">
+                <strong>Couplage :</strong> Niveau de dépendance entre deux modules. (Si A change, est-ce que B casse ?).<br>
+                <strong>Cohésion :</strong> Force des liens entre les éléments à l'intérieur d'un même module (Est-ce qu'ils ont une raison logique d'être ensemble ?).<br>
+                <strong>Objectif :</strong> Viser un <strong>Couplage Faible</strong> (indépendance) et une <strong>Cohésion Forte</strong> (logique métier regroupée).
+            </div>
+            <div class="source-ref">Source : Slide [6], [7]</div>
+        </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-card">
+        <span class="q-number">Question 4 - Bases de données</span>
+        <div class="q-text">Que signifie l'acronyme ACID ? Pourquoi est-ce critique de l'utiliser dans un service de "Gestion de Commandes" ?</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse type</button>
+        <div class="answer-box">
+            <div class="model-answer">
+                <strong>A</strong>tomicité (Tout ou rien), <strong>C</strong>ohérence (Données valides), <strong>I</strong>solation (Transactions indépendantes), <strong>D</strong>urabilité (Sauvegarde sure).<br>
+                <strong>Importance :</strong> Si un client paye mais que le serveur plante avant de valider la commande, l'Atomicité annule le paiement. Sans ACID (souvent le cas en NoSQL par défaut), on risque des incohérences financières graves.
+            </div>
+            <div class="source-ref">Source : Slide [8]</div>
+        </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card">
+        <span class="q-number">Question 5 - API & Outils</span>
+        <div class="q-text">Quelle est la différence d'approche entre "RestTemplate" et "Feign" pour appeler une API distante dans Spring ?</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse type</button>
+        <div class="answer-box">
+            <div class="model-answer">
+                <strong>RestTemplate :</strong> Approche impérative et verbeuse (on écrit le code pour construire l'URL, gérer la requête HTTP, etc.).<br>
+                <strong>Feign :</strong> Approche <strong>déclarative</strong>. On définit simplement une Interface Java avec des annotations (<code>@GetMapping</code>) et Spring génère le code de l'appel HTTP automatiquement. C'est plus propre et lisible.
+            </div>
+            <div class="source-ref">Source : Slides [9], [10]</div>
+        </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-card">
+        <span class="q-number">Question 6 - Docker Images</span>
+        <div class="q-text">Une image Docker est décrite comme un "mille-feuille de couches". Expliquez ce concept et son avantage pour le stockage.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse type</button>
+        <div class="answer-box">
+            <div class="model-answer">
+                Une image est construite étape par étape (chaque instruction du Dockerfile = une couche en lecture seule).<br>
+                <strong>Avantage :</strong> Les couches sont partagées. Si j'ai 10 images basées sur "Ubuntu", la couche "Ubuntu" n'est stockée qu'une seule fois sur le disque. Cela économise énormément d'espace et accélère les téléchargements (<code>docker pull</code>).
+            </div>
+            <div class="source-ref">Source : Slide [11]</div>
+        </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-card">
+        <span class="q-number">Question 7 - Web & Thymeleaf</span>
+        <div class="q-text">Qu'est-ce que Thymeleaf ? En quoi est-il différent d'un framework comme Angular ou React ?</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse type</button>
+        <div class="answer-box">
+            <div class="model-answer">
+                <strong>Thymeleaf :</strong> Moteur de templates <strong>côté serveur</strong>. Le HTML est généré par Java avant d'être envoyé au navigateur.<br>
+                <strong>Différence :</strong> Angular/React sont des frameworks <strong>côté client</strong> (le navigateur construit la page via JavaScript). Thymeleaf est mieux intégré à Spring Boot pour des rendus simples, mais moins dynamique pour l'utilisateur.
+            </div>
+            <div class="source-ref">Source : Slide [12]</div>
+        </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-card">
+        <span class="q-number">Question 8 - Documentation API</span>
+        <div class="q-text">À quoi sert Swagger (OpenAPI) dans un projet de microservices ?</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse type</button>
+        <div class="answer-box">
+            <div class="model-answer">
+                Swagger permet de <strong>documenter automatiquement</strong> l'API (endpoints, types de données) à partir du code.<br>
+                Il offre une interface web (Swagger UI) pour <strong>tester</strong> les requêtes en direct sans écrire de code. C'est essentiel pour que les équipes (Frontend vs Backend) se comprennent.
+            </div>
+            <div class="source-ref">Source : Slides [13], [14]</div>
+        </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-card">
+        <span class="q-number">Question 9 - Architecture Event-Driven</span>
+        <div class="q-text">Dans une architecture orientée événements, expliquez le rôle du "Bus d'événements" (ex: Kafka).</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse type</button>
+        <div class="answer-box">
+            <div class="model-answer">
+                Le Bus est l'intermédiaire qui gère la diffusion des messages.<br>
+                Il permet le <strong>découplage</strong> : le "Producteur" (qui envoie l'événement) ne connaît pas les "Consommateurs". Le Bus stocke l'événement et garantit qu'il sera livré, même si le consommateur est temporairement en panne (asynchronisme).
+            </div>
+            <div class="source-ref">Source : Slide [15]</div>
+        </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-card">
+        <span class="q-number">Question 10 - PaaS vs IaaS</span>
+        <div class="q-text">Pourquoi les solutions PaaS (Platform as a Service) ont-elles favorisé l'émergence des conteneurs ?</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Voir la réponse type</button>
+        <div class="answer-box">
+            <div class="model-answer">
+                Les PaaS doivent héberger des milliers d'applications différentes sur les mêmes serveurs. Les VM étaient trop lourdes pour isoler chaque application.<br>
+                Les conteneurs offrent une isolation légère et rapide, permettant aux PaaS d'assurer l'élasticité et le déploiement rapide des applications.
+            </div>
+            <div class="source-ref">Source : Slide [1]</div>
+        </div>
+    </div>
+
+    <button class="global-btn" onclick="showAll()">Tout Dévoiler (Dernière révision)</button>
+
+    <script>
+        function toggleAnswer(btn) {
+            var content = btn.nextElementSibling;
+            if (content.style.display === "block") {
+                content.style.display = "none";
+                btn.innerHTML = "Voir la réponse type";
+            } else {
+                content.style.display = "block";
+                btn.innerHTML = "Masquer la réponse";
+            }
+        }
+
+        function showAll() {
+            var answers = document.getElementsByClassName("answer-box");
+            for (var i = 0; i < answers.length; i++) {
+                answers[i].style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>

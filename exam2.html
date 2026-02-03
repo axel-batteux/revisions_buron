@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Blanc #2 - Architecture & Conception</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 950px; margin: 0 auto; padding: 40px; background-color: #f0f2f5; }
+        .paper { background: white; padding: 60px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-radius: 8px; border-top: 10px solid #8e44ad; }
+        
+        /* Header */
+        .exam-header { border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 40px; display: flex; justify-content: space-between; }
+        .exam-header h1 { margin: 0; font-size: 22px; color: #2c3e50; text-transform: uppercase; }
+        
+        /* Typography */
+        h2 { background-color: #f8f9fa; color: #2c3e50; padding: 10px 15px; margin-top: 40px; border-left: 5px solid #8e44ad; font-size: 18px; }
+        h3 { color: #d35400; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 25px; }
+        
+        /* Questions */
+        .question-block { margin-bottom: 30px; background: #fff; }
+        .q-title { font-weight: bold; font-size: 1.1em; margin-bottom: 10px; color: #444; }
+        .options { list-style-type: none; padding-left: 10px; }
+        .options li { margin-bottom: 8px; padding: 8px; border: 1px solid #eee; border-radius: 4px; }
+        .options li:hover { background-color: #f9f9f9; }
+        
+        /* Context Box for Case Study */
+        .context-box { background-color: #fff8e1; border: 1px solid #ffe0b2; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .context-box strong { color: #e67e22; }
+
+        /* Correction Logic */
+        .btn-toggle { display: block; width: 100%; padding: 15px; background-color: #2c3e50; color: white; text-align: center; font-size: 18px; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; margin-top: 50px; }
+        .btn-toggle:hover { background-color: #1a252f; }
+        
+        .answer-zone { display: none; margin-top: 10px; padding: 15px; background-color: #e8f6f3; border-left: 4px solid #1abc9c; color: #16a085; font-size: 0.95em; }
+        .show-correction .answer-zone { display: block; }
+
+        .tag { display: inline-block; background: #eee; padding: 2px 6px; font-size: 0.8em; border-radius: 3px; margin-right: 5px; color: #666; }
+    </style>
+</head>
+<body>
+
+<div class="paper">
+    <div class="exam-header">
+        <div>
+            <strong>UNIVERSITÉ CATHOLIQUE DE L'OUEST</strong><br>
+            MASTER 2 - ARCHITECTURE LOGICIELLE<br>
+            <em>Sujet d'entraînement #2</em>
+        </div>
+        <div style="text-align: right;">
+            Durée : 1h30<br>
+            Note : ____ / 20
+        </div>
+    </div>
+
+    <!-- PARTIE 1 -->
+    <h2>PARTIE 1 - QCM (Points de vigilance) <span style="float:right; font-size:0.8em">5 pts</span></h2>
+    <p><em>Attention, lisez bien les intitulés. Une seule bonne réponse par question.</em></p>
+
+    <div class="question-block">
+        <div class="q-title">1. Dans un fichier Dockerfile, à quoi sert l'instruction `FROM` ?</div>
+        <ul class="options">
+            <li>a. À définir le dossier de travail.</li>
+            <li>b. À copier des fichiers depuis l'ordinateur vers le conteneur.</li>
+            <li>c. À définir l'image de base (OS ou runtime) sur laquelle on s'appuie.</li>
+            <li>d. À exposer un port réseau.</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse c :</strong> C'est la première ligne obligatoire (ex: `FROM openjdk:17`). [Source 14]</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">2. Quelle est la différence entre @Controller et @RestController dans Spring ?</div>
+        <ul class="options">
+            <li>a. @Controller est pour les API REST, @RestController pour les vues HTML.</li>
+            <li>b. @RestController combine @Controller et @ResponseBody (renvoie directement des données JSON/XML).</li>
+            <li>c. @RestController est obsolète.</li>
+            <li>d. Aucune différence, c'est juste un alias.</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse b :</strong> @RestController est spécifique aux API, il ne renvoie pas de vue HTML mais des données brutes. [Source 36]</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">3. Qu'est-ce que le principe d'Encapsulation ?</div>
+        <ul class="options">
+            <li>a. Mettre tout le code dans une seule fonction.</li>
+            <li>b. Cacher les détails internes d'un composant et n'exposer que le nécessaire via une interface.</li>
+            <li>c. Créer des sauvegardes de la base de données.</li>
+            <li>d. Transformer un objet Java en JSON.</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse b :</strong> C'est un principe clé de conception pour la sécurité et la maintenabilité. [Source 23]</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">4. Quelle commande permet de voir les logs (sorties consoles) d'un conteneur en cours d'exécution ?</div>
+        <ul class="options">
+            <li>a. docker container history</li>
+            <li>b. docker container inspect</li>
+            <li>c. docker container logs</li>
+            <li>d. docker run logs</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse c :</strong> Indispensable pour déboguer une application conteneurisée. [Source 11]</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">5. À quoi sert l'outil "Swagger" (ou OpenAPI) ?</div>
+        <ul class="options">
+            <li>a. À gérer la base de données.</li>
+            <li>b. À documenter et tester interactivement une API REST.</li>
+            <li>c. À sécuriser les mots de passe.</li>
+            <li>d. À créer des conteneurs Docker.</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse b :</strong> Il génère une page web pour visualiser les endpoints de l'API. [Source 37]</div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">6. Quel diagramme UML permet de visualiser les interactions temporelles (chronologiques) entre objets ?</div>
+        <ul class="options">
+            <li>a. Diagramme de Cas d'Utilisation (Use Case).</li>
+            <li>b. Diagramme de Classes.</li>
+            <li>c. Diagramme de Séquence.</li>
+            <li>d. Diagramme de Déploiement.</li>
+        </ul>
+        <div class="answer-zone"><strong>Réponse c :</strong> Le diagramme de séquence montre "qui parle à qui et quand" (lignes de vie verticales). [Source 31]</div>
+    </div>
+
+    <!-- PARTIE 2 -->
+    <h2>PARTIE 2 - Compréhension (Questions Ouvertes) <span style="float:right; font-size:0.8em">7 pts</span></h2>
+    <p><em>Soyez concis : Définition > Explication > Exemple.</em></p>
+
+    <div class="question-block">
+        <div class="q-title">Question 1 : Architecture N-Tiers (En couches)</div>
+        <p>Décrivez le découpage classique en 3 couches. Quel est l'avantage principal de ce découpage pour la maintenance ?</p>
+        <div class="answer-zone">
+            <strong>Découpage :</strong> 1. Présentation (UI/Vue) -> 2. Métier (Logique/Service) -> 3. Accès aux Données (DAO/Repository).<br>
+            <strong>Avantage :</strong> La <strong>Séparation des préoccupations</strong>. Si je change de base de données (couche 3), je ne suis pas obligé de réécrire l'interface graphique (couche 1). [Source 25]
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">Question 2 : RestTemplate vs WebClient</div>
+        <p>Ce sont deux outils pour appeler des API externes. Quelle est la différence majeure de fonctionnement entre les deux ?</p>
+        <div class="answer-zone">
+            <strong>RestTemplate :</strong> Fonctionne de manière <strong>synchrone</strong> (bloquante). Le fil d'exécution attend la réponse.<br>
+            <strong>WebClient :</strong> Fonctionne de manière <strong>asynchrone</strong> (réactive/non-bloquante). Il est plus performant pour les systèmes à fort trafic. [Source 44-45]
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">Question 3 : SPOF (Single Point of Failure)</div>
+        <p>Qu'est-ce qu'un SPOF ? Comment l'architecture Microservices permet-elle de réduire ce risque ?</p>
+        <div class="answer-zone">
+            <strong>Déf :</strong> Point Unique de Défaillance. Si ce composant tombe, tout le système s'arrête.<br>
+            <strong>Solution :</strong> Les Microservices permettent la <strong>redondance</strong>. Si le service "Paiement" plante, le service "Catalogue" continue de fonctionner (mode dégradé). On peut aussi dupliquer les instances d'un même service. [Source 26]
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">Question 4 : DevOps</div>
+        <p>Définissez la philosophie DevOps en une phrase. Quel problème historique essaie-t-elle de résoudre ?</p>
+        <div class="answer-zone">
+            C'est un ensemble de pratiques visant à rapprocher le Développement (Dev) et les Opérations (Ops/SysAdmin).<br>
+            Elle résout le conflit du "Ça marche sur ma machine mais pas en prod" grâce à l'automatisation et à la conteneurisation (Docker). [Source 8]
+        </div>
+    </div>
+
+    <!-- PARTIE 3 -->
+    <h2>PARTIE 3 - Cas Pratique : "Docto-RendezVous" <span style="float:right; font-size:0.8em">8 pts</span></h2>
+    
+    <div class="context-box">
+        <h3>Contexte</h3>
+        <p>Une startup développe une application de prise de rendez-vous médicaux en ligne (type Doctolib). Le système doit gérer les agendas des médecins, les dossiers patients confidentiels, et l'envoi de rappels SMS.</p>
+        
+        <h3>Architecture Technique proposée (État actuel)</h3>
+        <ul>
+            <li><strong>Application :</strong> Un seul exécutable Java (Monolithe) qui gère tout : Recherche, Réservation, Dossier Médical, Envoi SMS.</li>
+            <li><strong>Données :</strong> Une seule base de données relationnelle unique qui contient à la fois les créneaux horaires (publics) et les dossiers médicaux détaillés (très sensibles).</li>
+            <li><strong>Notifications :</strong> L'envoi de SMS se fait en <strong>synchrone</strong> au moment où le patient clique sur "Valider".</li>
+            <li><strong>Déploiement :</strong> Installation manuelle du `.jar` sur le serveur.</li>
+        </ul>
+    </div>
+
+    <div class="question-block">
+        <div class="q-title">Consigne : Identifiez 4 risques majeurs dans cette architecture et proposez les corrections techniques (Vocabulaire attendu : Microservices, Docker, Event-Driven, Sécurité).</div>
+        
+        <div class="answer-zone">
+            <h4>Analyse critique attendue :</h4>
+            
+            <p><strong>1. Risque de Sécurité & Confidentialité</strong><br>
+            <em>Problème :</em> Tout est dans la même base (Agenda public + Dossier médical secret). Si le module "Agenda" est piraté, les dossiers médicaux sont exposés.<br>
+            <em>Solution :</em> <strong>Architecture Microservices</strong>. Séparer physiquement le service "Agenda" (Données peu sensibles) du service "Dossier Patient" (Données critiques). Chaque service doit avoir sa propre base de données isolée.</p>
+
+            <p><strong>2. Risque de Performance (Communication Synchrone)</strong><br>
+            <em>Problème :</em> L'envoi de SMS est bloquant. Si le fournisseur SMS ne répond pas, la validation du rendez-vous plante ou tourne dans le vide pour le patient.<br>
+            <em>Solution :</em> Passer en <strong>Architecture Event-Driven</strong> (Asynchrone). Le service de réservation publie un événement `RdvValidé` dans un bus. Le service Notification consomme cet événement plus tard pour envoyer le SMS sans bloquer l'utilisateur.</p>
+
+            <p><strong>3. Risque de Scalabilité (Pics de charge)</strong><br>
+            <em>Problème :</em> Lors d'une épidémie (ex: Grippe), des milliers de gens se connectent pour chercher un médecin. Le Monolithe sature, empêchant même les médecins d'accéder à leurs dossiers.<br>
+            <em>Solution :</em> <strong>Conteneurisation (Docker)</strong>. Isoler le service "Recherche" (très sollicité) et multiplier ses instances (replicas) pour absorber la charge, sans impacter le reste du système.</p>
+
+            <p><strong>4. Risque de Déploiement (Installation manuelle)</strong><br>
+            <em>Problème :</em> L'installation manuelle est lente et propice aux erreurs humaines.<br>
+            <em>Solution :</em> Utiliser un <strong>Dockerfile</strong> pour créer une image standardisée de l'application et automatiser le déploiement (Pipeline CI/CD, évoqué en DevOps).</p>
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="document.body.classList.toggle('show-correction')">👀 Afficher la Correction</button>
+
+</div>
+
+</body>
+</html>
+Principales différences avec le premier sujet :
+• QCM : Focus sur Swagger, UML (Séquence), et la différence Controller/RestController.
+• Questions Ouvertes : Comparaison WebClient/RestTemplate (technique) et SPOF (Architecture).
+• Cas Pratique : Scénario "Santé" qui oblige à parler de Sécurité des données (séparer les bases) et de Notifications Asynchrones (SMS).
+Si tu maîtrises ces deux sujets, tu as couvert 95% des questions possibles. Bonne chance !
+Comment réussir l'analyse du cas pratique sur l'e-commerce ?
+Quelles sont les commandes Docker les plus fréquentes à l'examen ?
+Comment expliquer les concepts d'encapsulation et d'abstraction avec des exemples ?

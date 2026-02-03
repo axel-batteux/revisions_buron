@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Révisions Architecture & Docker</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #333; margin: 0; padding: 20px; }
+        header { text-align: center; margin-bottom: 40px; }
+        h1 { color: #2c3e50; }
+        .intro { max-width: 800px; margin: 0 auto 20px auto; text-align: center; color: #666; }
+        
+        /* Navigation */
+        .filters { text-align: center; margin-bottom: 30px; }
+        .filter-btn { background: #fff; border: 1px solid #ddd; padding: 10px 20px; border-radius: 20px; cursor: pointer; margin: 5px; transition: 0.3s; font-weight: bold; color: #555; }
+        .filter-btn:hover, .filter-btn.active { background: #3498db; color: white; border-color: #3498db; }
+
+        /* Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+
+        /* Flip Card Styling */
+        .card-container { background-color: transparent; height: 250px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 15px; }
+        .card-container:hover .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 15px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
+        
+        .card-front { background-color: #fff; color: #2c3e50; border-top: 5px solid #3498db; }
+        .card-front h3 { margin: 0; font-size: 1.2rem; }
+        .card-front .tag { margin-top: 15px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #aaa; }
+        
+        .card-back { background-color: #3498db; color: white; transform: rotateY(180deg); overflow-y: auto; }
+        .card-back p { font-size: 1rem; line-height: 1.5; }
+        .card-back strong { color: #f1c40f; }
+
+        /* Color Coding based on Category */
+        .cat-docker .card-front { border-top-color: #0db7ed; }
+        .cat-docker .card-back { background-color: #0db7ed; }
+        
+        .cat-archi .card-front { border-top-color: #9b59b6; }
+        .cat-archi .card-back { background-color: #9b59b6; }
+
+        .cat-spring .card-front { border-top-color: #2ecc71; }
+        .cat-spring .card-back { background-color: #2ecc71; }
+
+        .cat-data .card-front { border-top-color: #e67e22; }
+        .cat-data .card-back { background-color: #e67e22; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎓 Révisions : Architecture & Conception Logicielle</h1>
+        <p class="intro">Passez votre souris sur les cartes (ou touchez-les sur mobile) pour révéler les réponses basées sur le cours.</p>
+    </header>
+
+    <div class="filters">
+        <button class="filter-btn" onclick="filterSelection('all')">Tout voir</button>
+        <button class="filter-btn" onclick="filterSelection('cat-archi')">Architecture</button>
+        <button class="filter-btn" onclick="filterSelection('cat-docker')">Docker</button>
+        <button class="filter-btn" onclick="filterSelection('cat-spring')">Spring & API</button>
+        <button class="filter-btn" onclick="filterSelection('cat-data')">Data & Batch</button>
+    </div>
+
+    <div class="grid">
+
+        <!-- ARCHITECTURE CARDS -->
+        <div class="card-container cat-archi">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Définition : Architecture Informatique</h3>
+                    <div class="tag">Fondamental</div>
+                </div>
+                <div class="card-back">
+                    <p>C'est la structuration et l'organisation des composants d'un système (matériel, logiciel, données, réseau) pour répondre aux besoins.</p>
+                    <p><strong>But :</strong> Performance, Évolutivité, Sécurité, Maintenance.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container cat-archi">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Modularité, Couplage & Cohésion</h3>
+                    <div class="tag">Qualité Code</div>
+                </div>
+                <div class="card-back">
+                    <p><strong>Objectif :</strong> Des modules indépendants.</p>
+                    <p>Il faut viser un <strong>Couplage Faible</strong> (peu de dépendance entre modules) et une <strong>Cohésion Forte</strong> (les éléments d'un module sont liés logiquement).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container cat-archi">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Monolithe vs Microservices</h3>
+                    <div class="tag">Styles Archi</div>
+                </div>
+                <div class="card-back">
+                    <p><strong>Monolithe :</strong> Tout dans un seul bloc. Simple au début, dur à scaler.</p>
+                    <p><strong>Microservices :</strong> Services indépendants (via API). Scalabilité forte, résilience (si un tombe, les autres restent), mais gestion complexe.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container cat-archi">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Pattern MVC</h3>
+                    <div class="tag">Design Pattern</div>
+                </div>
+                <div class="card-back">
+                    <p><strong>Modèle :</strong> Données (Logique métier).</p>
+                    <p><strong>Vue :</strong> Interface Utilisateur (ce qu'on voit).</p>
+                    <p><strong>Contrôleur :</strong> Le chef d'orchestre entre les deux.</p>
+                    <p><em>Central : Séparation des responsabilités UI/Data.</em></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOCKER CARDS -->
+        <div class="card-container cat-docker">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>VM vs Conteneur</h3>
+                    <div class="tag">Virtualisation</div>
+                </div>
+                <div class="card-back">
+                    <p><strong>VM (Hyperviseur) :</strong> Isole tout le système (OS complet). Lourd.</p>
+                    <p><strong>Conteneur (Docker) :</strong> Isole l'application mais <strong>partage le noyau (kernel)</strong> de l'hôte. Léger, portable.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container cat-docker">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Image vs Conteneur</h3>
+                    <div class="tag">Concepts Docker</div>
+                </div>
+                <div class="card-back">
+                    <p><strong>Image :</strong> Le "moule" inerte (read-only), construit via un Dockerfile.</p>
+                    <p><strong>Conteneur :</strong> L'instance vivante (processus en exécution) créée depuis l'image.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container cat-docker">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Les Volumes Docker</h3>
+                    <div class="tag">Stockage</div>
+                </div>
+                <div class="card-back">
+                    <p>Les conteneurs sont éphémères (données perdues si supprimés).</p>
+                    <p><strong>Volume :</strong> Stockage persistant externe au conteneur. Indispensable pour les Bases de Données.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container cat-docker">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Commandes Clés</h3>
+                    <div class="tag">CLI</div>
+                </div>
+                <div class="card-back">
+                    <p><code>docker build</code> : Créer une image (via Dockerfile).</p>
+                    <p><code>docker container run</code> : Créer ET lancer un conteneur.</p>
+                    <p><code>docker push</code> : Envoyer sur un registre (Hub).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container cat-docker">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Docker Compose</h3>
+                    <div class="tag">Outil</div>
+                </div>
+                <div class="card-back">
+                    <p>Outil pour décrire et lancer des applications <strong>multi-conteneurs</strong> via un fichier YAML.</p>
+                    <p><em>Conseil du cours :</em> À utiliser surtout pour le <strong>développement local</strong>, pas pour l'orchestration en prod.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPRING CARDS -->
+        <div class="card-container cat-spring">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Annotations Spring</h3>
+                    <div class="tag">Dev Java</div>
+                </div>
+                <div class="card-back">
+                    <p><code>@RestController</code> : Pour une API (renvoie du JSON).</p>
+                    <p><code>@Autowired</code> : Injection de dépendance automatique.</p>
+                    <p><code>@Entity</code> : Lie une classe à une table BDD (JPA).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container cat-spring">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Communication API</h3>
+                    <div class="tag">Outils</div>
+                </div>
+                <div class="card-back">
+                    <p>Pour appeler une API externe :</p>
+                    <p><strong>RestTemplate :</strong> Ancien, simple, synchrone.</p>
+                    <p><strong>WebClient :</strong> Moderne, asynchrone (réactif).</p>
+                    <p><strong>Feign :</strong> Déclaratif (interface), très propre.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DATA CARDS -->
+        <div class="card-container cat-data">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Batch vs Streaming</h3>
+                    <div class="tag">Traitement</div>
+                </div>
+                <div class="card-back">
+                    <p><strong>Batch (Spring Batch) :</strong> Traitement par lots, périodique, gros volumes historiques.</p>
+                    <p><strong>Streaming (Kafka) :</strong> Temps réel, flux continu, faible latence.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container cat-data">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Conseils Cas Pratique</h3>
+                    <div class="tag">Analyse</div>
+                </div>
+                <div class="card-back">
+                    <p>Pour challenger une architecture :</p>
+                    <p>1. Chercher les <strong>SPOF</strong> (Point unique de défaillance).</p>
+                    <p>2. Proposer la <strong>scalabilité</strong> (Microservices/Docker).</p>
+                    <p>3. Séparer les bases de données (SQL vs NoSQL).</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function filterSelection(c) {
+            var x, i;
+            x = document.getElementsByClassName("card-container");
+            if (c == "all") c = "";
+            for (i = 0; i < x.length; i++) {
+                w3RemoveClass(x[i], "show");
+                if (x[i].className.indexOf(c) > -1) w3AddClass(x[i], "show");
+            }
+            
+            // Manage active button
+            var btns = document.getElementsByClassName("filter-btn");
+            for (i = 0; i < btns.length; i++) {
+                btns[i].classList.remove("active");
+            }
+            event.currentTarget.classList.add("active");
+        }
+
+        function w3AddClass(element, name) {
+            var i, arr1, arr2;
+            arr1 = element.className.split(" ");
+            arr2 = name.split(" ");
+            for (i = 0; i < arr2.length; i++) {
+                if (arr1.indexOf(arr2[i]) == -1) {element.className += " " + arr2[i];}
+            }
+        }
+
+        function w3RemoveClass(element, name) {
+            var i, arr1, arr2;
+            arr1 = element.className.split(" ");
+            arr2 = name.split(" ");
+            for (i = 0; i < arr2.length; i++) {
+                while (arr1.indexOf(arr2[i]) > -1) {
+                    arr1.splice(arr1.indexOf(arr2[i]), 1);     
+                }
+            }
+            element.className = arr1.join(" ");
+        }
+
+        // Initialize
+        filterSelection("all");
+        // Add show class to all initially for this specific script structure to work simply without CSS hiding everything by default
+        var allCards = document.getElementsByClassName("card-container");
+        for(var i=0; i<allCards.length; i++){
+            allCards[i].style.display = "block"; // Reset
+        }
+        
+        // Overwrite filter function for cleaner display logic
+        function filterSelection(c) {
+            var x = document.getElementsByClassName("card-container");
+            if (c == "all") c = "";
+            for (i = 0; i < x.length; i++) {
+                if (x[i].className.indexOf(c) > -1) {
+                    x[i].style.display = "block";
+                } else {
+                    x[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
